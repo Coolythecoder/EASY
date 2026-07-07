@@ -1,28 +1,163 @@
 {
-  "name": "easy-syntax",
-  "displayName": "E@SY Syntax",
-  "description": "Minimal syntax highlighting for E@SY .easy files.",
-  "version": "0.6.0-alpha",
+  "name": "easylang-vscode",
+  "displayName": "E@SY Language Support",
+  "description": "Language support for the E@SY game programming language",
+  "version": "0.6.0-alpha.0",
   "publisher": "easy-lang",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["Programming Languages"],
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/src/extension.js",
+  "activationEvents": [
+    "onLanguage:easylang",
+    "onLanguage:easylang-bytecode",
+    "onCommand:easylang.validateCurrentFile",
+    "onCommand:easylang.runCurrentFile",
+    "onCommand:easylang.buildCurrentFile",
+    "onCommand:easylang.openFileTypeDocs"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "compile": "tsc -p ./",
+    "test": "npm run compile && node --test dist/test/easycValidator.test.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.5"
+  },
   "contributes": {
     "languages": [
       {
-        "id": "easy",
-        "aliases": ["E@SY", "easy"],
-        "extensions": [".easy"],
+        "id": "easylang",
+        "aliases": [
+          "E@SY",
+          "EasyLang",
+          "easy"
+        ],
+        "extensions": [
+          ".easy"
+        ],
+        "mimetypes": [
+          "text/vnd.easylang.source"
+        ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "easylang-bytecode",
+        "aliases": [
+          "E@SY Bytecode",
+          "EasyLang Bytecode",
+          "easyc"
+        ],
+        "extensions": [
+          ".easyc"
+        ],
+        "mimetypes": [
+          "application/vnd.easylang.bytecode+json"
+        ]
       }
     ],
     "grammars": [
       {
-        "language": "easy",
-        "scopeName": "source.easy",
-        "path": "./syntaxes/easy.tmLanguage.json"
+        "language": "easylang",
+        "scopeName": "source.easylang",
+        "path": "./syntaxes/easylang.tmLanguage.json"
+      },
+      {
+        "language": "easylang-bytecode",
+        "scopeName": "source.easylang-bytecode",
+        "path": "./syntaxes/easyc.tmLanguage.json"
       }
-    ]
+    ],
+    "snippets": [
+      {
+        "language": "easylang",
+        "path": "./snippets/easylang.code-snippets"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "*.easyc"
+        ],
+        "url": "./schemas/easyc.schema.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "easylang.validateCurrentFile",
+        "title": "E@SY: Validate Current File"
+      },
+      {
+        "command": "easylang.runCurrentFile",
+        "title": "E@SY: Run Current File"
+      },
+      {
+        "command": "easylang.buildCurrentFile",
+        "title": "E@SY: Build Current File"
+      },
+      {
+        "command": "easylang.openFileTypeDocs",
+        "title": "E@SY: Open File Type Documentation"
+      }
+    ],
+    "configuration": {
+      "title": "E@SY",
+      "properties": {
+        "easylang.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the E@SY compiler/runtime executable."
+        },
+        "easylang.validateBytecodeOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate .easyc files when opened."
+        },
+        "easylang.validateBytecodeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate .easyc files when saved."
+        },
+        "easylang.validateBytecodeOnChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate .easyc files while editing."
+        },
+        "easylang.runArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments passed when running an E@SY file."
+        },
+        "easylang.buildArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments passed when building an E@SY source file."
+        },
+        "easylang.trace": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Controls diagnostic logging for the E@SY extension."
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "E@SY",
+  "scopeName": "source.easylang",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#operators" },
+    { "include": "#function-declarations" },
+    { "include": "#struct-declarations" },
+    { "include": "#game-declarations" },
+    { "include": "#builtin-functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.easylang",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.easylang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.easylang",
+              "match": "\\\\(?:[\\\\\"nrt]|.)"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.easylang",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.easylang",
+          "match": "\\b(?:if|else|while|for|in|break|continue|return)\\b"
+        },
+        {
+          "name": "storage.modifier.easylang",
+          "match": "\\b(?:let|const|fn|struct|game|import)\\b"
+        },
+        {
+          "name": "constant.language.easylang",
+          "match": "\\b(?:true|false|null)\\b"
+        },
+        {
+          "name": "keyword.operator.word.easylang",
+          "match": "\\b(?:and|or|not)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.easylang",
+          "match": "\\b(?:int|float|bool|string|void|vec2|color|texture|spritesheet|font|sound|music|camera2d|tilemap|animation|array)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.easylang",
+          "match": "==|!=|<=|>=|->|[+\\-*/%=<>.]"
+        }
+      ]
+    },
+    "function-declarations": {
+      "patterns": [
+        {
+          "name": "meta.function.easylang",
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.modifier.easylang" },
+            "2": { "name": "entity.name.function.easylang" }
+          }
+        }
+      ]
+    },
+    "struct-declarations": {
+      "patterns": [
+        {
+          "name": "meta.struct.easylang",
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.modifier.easylang" },
+            "2": { "name": "entity.name.type.struct.easylang" }
+          }
+        }
+      ]
+    },
+    "game-declarations": {
+      "patterns": [
+        {
+          "name": "meta.game.easylang",
+          "match": "\\b(game)\\s+(\"(?:\\\\.|[^\"])*\")",
+          "captures": {
+            "1": { "name": "storage.modifier.easylang" },
+            "2": { "name": "string.quoted.double.easylang" }
+          }
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.easylang",
+          "match": "\\b(?:print|input|len|str|num|type|range|asset|key_down|key_pressed|clear|rect|text|load_texture|draw_texture|draw_texture_scaled|draw_texture_region|load_spritesheet|draw_sprite_frame|draw_sprite_frame_scaled|create_animation|update_animation|draw_animation|draw_animation_scaled|animation_frame|animation_done|reset_animation|load_sound|play_sound|load_music|play_music|update_music|load_font|text_font|create_camera2d|begin_camera|end_camera|load_tilemap|draw_tilemap|save_int|load_int|save_float|load_float|save_text|load_text)\\b(?=\\s*\\()"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "E@SY Bytecode",
+  "scopeName": "source.easylang-bytecode",
+  "patterns": [
+    { "include": "#easyc-fields" },
+    { "include": "source.json" }
+  ],
+  "repository": {
+    "easyc-fields": {
+      "patterns": [
+        {
+          "name": "support.type.property-name.easylang-bytecode",
+          "match": "\"(?:magic|version|filename|source_lines|has_game|game|input_actions|constants|instructions)\"\\s*(?=:)"
+        },
+        {
+          "name": "constant.language.magic.easylang-bytecode",
+          "match": "\"EASYBC\""
+        }
+      ]
+    }
+  }
+}

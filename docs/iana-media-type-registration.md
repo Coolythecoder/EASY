@@ -3,7 +3,11 @@
 This page is the public file-format reference for E@SY source files and
 compiled bytecode files. It is written in an IANA-style registration format so
 the project can use stable media types in tools, installers, static servers,
-editors, and future public registry submissions through IANA.org.
+and editors.
+
+IANA status:
+Pending IANA registration. The E@SY media type requests have been submitted and
+are waiting for approval.
 
 E@SY is the public language name. The technical identifier `easylang` is used
 for Python package names, MIME subtypes, desktop integration, and registry keys

@@ -13,10 +13,16 @@ htmlcov/
 venv/
 env/
 
+# Node / VS Code extension output
+node_modules/
+vscode/easy-syntax/dist/
+vscode-extension/dist/
+
 # Generated E@SY output
 build/
 dist/
 *.easyc
+!vscode/easy-syntax/test/fixtures/*.easyc
 
 # Packaged/binary artifacts
 *.exe

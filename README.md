@@ -146,6 +146,8 @@ python -m unittest discover tests
 - `.easyc`: compiled E@SY bytecode/package, JSON with magic `"EASYBC"`,
   `application/vnd.easylang.bytecode+json`
 
+The media type requests have been submitted and are pending IANA registration.
+
 See [docs/file-types.md](docs/file-types.md) for details, and
 [docs/iana-media-type-registration.md](docs/iana-media-type-registration.md)
 for the IANA-style media type registration specification.

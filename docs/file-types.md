@@ -11,6 +11,9 @@ UTF-8 text.
 MIME/media type:
 `text/vnd.easylang.source; charset=utf-8`
 
+IANA status:
+Pending IANA registration.
+
 Typical behaviour:
 Opens in the E@SY editor.
 
@@ -27,6 +30,9 @@ Required magic:
 
 MIME/media type:
 `application/vnd.easylang.bytecode+json`
+
+IANA status:
+Pending IANA registration.
 
 Typical behaviour:
 Runs in the E@SY runtime after validation.
