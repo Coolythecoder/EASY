@@ -1,0 +1,58 @@
+import "modules/player_tools.easy"
+
+game "E@SY v0.5 Features" {
+    width = 900
+    height = 600
+    title = "E@SY v0.5 Features"
+    fps = 60
+}
+
+const PLAYER_SIZE: int = 48
+
+let sheet: spritesheet = load_spritesheet(asset("player_sheet.png"), 32, 32)
+let walk: animation = create_animation(sheet, 0, 4, 10, true)
+let player: PlayerState = PlayerState {
+    x = 120
+    y = 420
+    speed = 260
+}
+let trail: array<float> = []
+let score: int = load_int("save/v05_score.txt", 0)
+
+fn update(dt: float) -> void {
+    player = move_player(player, dt)
+
+    if action_down("move_right") {
+        player.x = player.x + 40 * dt
+    }
+
+    if action_pressed("shoot") {
+        score = score + 1
+        save_int("save/v05_score.txt", score)
+    }
+
+    walk = update_animation(walk, dt)
+    trail.push(player.x)
+
+    if trail.count > 14 {
+        trail.remove_at(0)
+    }
+
+    if action_pressed("pause") {
+        trail.clear()
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+
+    for x in trail {
+        rect(x, player.y + 70, 10, 10, "blue")
+    }
+
+    draw_animation_scaled(walk, player.x, player.y, 3)
+    rect(player.x, player.y, PLAYER_SIZE, PLAYER_SIZE, "green")
+    text("v0.5: animations, input actions, save data, imports", 20, 20, 22, "white")
+    text("Score", 20, 54, 22, "yellow")
+    text(score, 98, 54, 22, "yellow")
+}

@@ -1,0 +1,34 @@
+game "Keyboard Input" {
+    width = 900
+    height = 500
+    title = "Keyboard Input - E@SY"
+    fps = 60
+}
+
+let x: float = 420
+let y: float = 220
+let speed: float = 240
+
+fn update(dt: float) -> void {
+    if key_down("a") {
+        x = x - speed * dt
+    }
+
+    if key_down("d") {
+        x = x + speed * dt
+    }
+
+    if key_down("w") {
+        y = y - speed * dt
+    }
+
+    if key_down("s") {
+        y = y + speed * dt
+    }
+}
+
+fn draw() -> void {
+    clear("blue")
+    rect(x, y, 60, 60, "orange")
+    text("Use WASD", 24, 24, 28, "white")
+}

@@ -1,0 +1,19 @@
+game "Text Demo" {
+    width = 900
+    height = 500
+    title = "Text Demo - E@SY"
+    fps = 60
+}
+
+let frames: int = 0
+
+fn update(dt: float) -> void {
+    frames = frames + 1
+}
+
+fn draw() -> void {
+    clear("black")
+    text("E@SY text demo", 40, 60, 36, "yellow")
+    text("Frames:", 40, 120, 24, "white")
+    text(frames, 150, 120, 24, "green")
+}

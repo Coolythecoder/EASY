@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>E@SY Source File</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>com.easylang.source</string>
+      </array>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>easy</string>
+      </array>
+      <key>CFBundleTypeMIMETypes</key>
+      <array>
+        <string>text/vnd.easylang.source</string>
+      </array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>E@SY Compiled Game</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>com.easylang.bytecode</string>
+      </array>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>easyc</string>
+      </array>
+      <key>CFBundleTypeMIMETypes</key>
+      <array>
+        <string>application/vnd.easylang.bytecode+json</string>
+      </array>
+    </dict>
+  </array>
+  <key>UTExportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key>
+      <string>com.easylang.source</string>
+      <key>UTTypeDescription</key>
+      <string>E@SY Source File</string>
+      <key>UTTypeConformsTo</key>
+      <array>
+        <string>public.utf8-plain-text</string>
+      </array>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key>
+        <array>
+          <string>easy</string>
+        </array>
+        <key>public.mime-type</key>
+        <string>text/vnd.easylang.source</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key>
+      <string>com.easylang.bytecode</string>
+      <key>UTTypeDescription</key>
+      <string>E@SY Compiled Game</string>
+      <key>UTTypeConformsTo</key>
+      <array>
+        <string>public.json</string>
+      </array>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key>
+        <array>
+          <string>easyc</string>
+        </array>
+        <key>public.mime-type</key>
+        <string>application/vnd.easylang.bytecode+json</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

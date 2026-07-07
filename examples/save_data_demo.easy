@@ -1,0 +1,29 @@
+game "Save Data Demo" {
+    width = 800
+    height = 600
+    title = "E@SY Save Data Demo"
+    fps = 60
+}
+
+let score: int = 0
+let high_score: int = load_int("save/highscore.txt", 0)
+
+fn update(dt: float) -> void {
+    if action_pressed("shoot") {
+        score = score + 10
+
+        if score > high_score {
+            high_score = score
+            save_int("save/highscore.txt", high_score)
+        }
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    text("Press shoot/space to score and save", 20, 20, 24, "white")
+    text("Score", 20, 70, 24, "yellow")
+    text(score, 120, 70, 24, "yellow")
+    text("High", 20, 110, 24, "green")
+    text(high_score, 120, 110, 24, "green")
+}

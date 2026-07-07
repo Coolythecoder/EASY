@@ -1,0 +1,17 @@
+struct PlayerState {
+    x: float
+    y: float
+    speed: float
+}
+
+fn move_player(player: PlayerState, dt: float) -> PlayerState {
+    if key_down("right") {
+        player.x = player.x + player.speed * dt
+    }
+
+    if key_down("left") {
+        player.x = player.x - player.speed * dt
+    }
+
+    return player
+}

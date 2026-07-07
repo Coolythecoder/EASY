@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=E@SY Studio
+Comment=Edit and run E@SY source and bytecode files
+Exec=easylang %f
+Icon=easylang
+Terminal=false
+Categories=Development;Game;
+MimeType=text/vnd.easylang.source;application/vnd.easylang.bytecode+json;

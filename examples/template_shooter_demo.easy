@@ -1,0 +1,63 @@
+game "Template Shooter Demo" {
+    width = 900
+    height = 600
+    title = "E@SY Template Shooter Demo"
+    fps = 60
+}
+
+struct Bullet {
+    x: float
+    y: float
+    speed: float
+    active: bool
+}
+
+let bullets: array<Bullet> = []
+let player_x: float = 430
+let score: int = 0
+
+fn fire() -> void {
+    bullets.push(Bullet {
+        x = player_x + 20
+        y = 520
+        speed = 520
+        active = true
+    })
+}
+
+fn update(dt: float) -> void {
+    if action_down("move_left") {
+        player_x = player_x - 300 * dt
+    }
+
+    if action_down("move_right") {
+        player_x = player_x + 300 * dt
+    }
+
+    if action_pressed("shoot") {
+        fire()
+    }
+
+    for bullet in bullets {
+        bullet.y = bullet.y - bullet.speed * dt
+        if bullet.y < 80 and bullet.active {
+            bullet.active = false
+            score = score + 1
+        }
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    rect(player_x, 540, 52, 28, "green")
+
+    for bullet in bullets {
+        if bullet.active {
+            rect(bullet.x, bullet.y, 8, 18, "yellow")
+        }
+    }
+
+    text("Template shooter demo", 20, 20, 24, "white")
+    text("Score", 20, 54, 24, "white")
+    text(score, 100, 54, 24, "white")
+}

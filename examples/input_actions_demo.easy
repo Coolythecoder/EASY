@@ -1,0 +1,48 @@
+game "Input Actions Demo" {
+    width = 800
+    height = 600
+    title = "E@SY Input Actions Demo"
+    fps = 60
+}
+
+let x: float = 360
+let y: float = 280
+let speed: float = 260
+let flash: bool = false
+
+fn update(dt: float) -> void {
+    if action_down("move_right") {
+        x = x + speed * dt
+    }
+
+    if action_down("move_left") {
+        x = x - speed * dt
+    }
+
+    if action_down("move_up") {
+        y = y - speed * dt
+    }
+
+    if action_down("move_down") {
+        y = y + speed * dt
+    }
+
+    if action_pressed("shoot") {
+        flash = true
+    }
+
+    if action_released("shoot") {
+        flash = false
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+
+    if flash {
+        rect(x - 8, y - 8, 80, 80, "yellow")
+    }
+
+    rect(x, y, 64, 64, "blue")
+    text("Input actions use easyconfig.json mappings", 20, 20, 24, "white")
+}

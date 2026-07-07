@@ -1,0 +1,15 @@
+game "Tilemap Demo" {
+    width = 800
+    height = 600
+    title = "E@SY Tilemap Demo"
+    fps = 60
+}
+
+let tiles: spritesheet = load_spritesheet(asset("player_sheet.png"), 32, 32)
+let level: tilemap = load_tilemap(asset("level1.csv"), 32, 32)
+
+fn draw() -> void {
+    clear("black")
+    draw_tilemap(level, tiles, 96, 96)
+    text("CSV tilemap rendered from assets/level1.csv", 20, 20, 22, "white")
+}

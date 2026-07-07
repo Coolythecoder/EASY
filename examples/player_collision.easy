@@ -1,0 +1,63 @@
+game "Player Collision" {
+    width = 800
+    height = 600
+    title = "E@SY Collision Demo"
+    fps = 60
+}
+
+struct Body {
+    x: float
+    y: float
+    width: float
+    height: float
+    fill: string
+}
+
+let player: Body = Body {
+    x = 80
+    y = 120
+    width = 48
+    height = 48
+    fill = "blue"
+}
+
+let goal: Body = Body {
+    x = 560
+    y = 300
+    width = 96
+    height = 96
+    fill = "yellow"
+}
+
+let speed: float = 240
+
+fn update(dt: float) -> void {
+    if key_down("right") {
+        player.x = player.x + speed * dt
+    }
+
+    if key_down("left") {
+        player.x = player.x - speed * dt
+    }
+
+    if key_down("down") {
+        player.y = player.y + speed * dt
+    }
+
+    if key_down("up") {
+        player.y = player.y - speed * dt
+    }
+
+    if rects_overlap(player.x, player.y, player.width, player.height, goal.x, goal.y, goal.width, goal.height) {
+        player.fill = "green"
+    } else {
+        player.fill = "blue"
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    rect(goal.x, goal.y, goal.width, goal.height, goal.fill)
+    rect(player.x, player.y, player.width, player.height, player.fill)
+    text("Touch the yellow square", 20, 20, 24, "white")
+}

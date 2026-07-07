@@ -1,0 +1,56 @@
+import "modules/player_tools.easy"
+
+game "E@SY v0.4 Features" {
+    width = 800
+    height = 600
+    title = "E@SY v0.4 Features"
+    fps = 60
+}
+
+const PLAYER_SIZE: int = 48
+const START_Y: float = 480
+
+let player: PlayerState = PlayerState {
+    x = 100
+    y = START_Y
+    speed = 260
+}
+
+let trail: array<float> = []
+
+fn update(dt: float) -> void {
+    player = move_player(player, dt)
+    trail.push(player.x)
+
+    if len(trail) > 12 {
+        trail.remove_at(0)
+    }
+
+    if key_pressed("space") {
+        trail.clear()
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+
+    for x in trail {
+        if x < 0 {
+            continue
+        }
+
+        rect(x, player.y + 70, 10, 10, "blue")
+
+        if x > 760 {
+            break
+        }
+    }
+
+    rect(player.x, player.y, PLAYER_SIZE, PLAYER_SIZE, "green")
+
+    if trail.is_empty() {
+        text("Move with arrows to create a trail", 20, 20, 24, "white")
+    } else {
+        text("Space clears the trail", 20, 20, 24, "white")
+    }
+}

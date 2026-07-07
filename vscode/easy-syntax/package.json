@@ -1,0 +1,28 @@
+{
+  "name": "easy-syntax",
+  "displayName": "E@SY Syntax",
+  "description": "Minimal syntax highlighting for E@SY .easy files.",
+  "version": "0.6.0-alpha",
+  "publisher": "easy-lang",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "easy",
+        "aliases": ["E@SY", "easy"],
+        "extensions": [".easy"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "easy",
+        "scopeName": "source.easy",
+        "path": "./syntaxes/easy.tmLanguage.json"
+      }
+    ]
+  }
+}

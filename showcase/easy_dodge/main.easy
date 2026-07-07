@@ -1,0 +1,156 @@
+game "E@SY Dodge" {
+    width = 800
+    height = 600
+    title = "E@SY Dodge"
+    fps = 60
+}
+
+// Start the game on the menu scene.
+set_scene("menu")
+
+struct Player {
+    x: float
+    y: float
+    speed: float
+}
+
+struct Hazard {
+    x: float
+    y: float
+    size: float
+    speed: float
+    active: bool
+}
+
+let player: Player = Player {
+    x = 376
+    y = 520
+    speed = 340
+}
+
+let hazards: array<Hazard> = []
+let spawn_timer: float = 0
+let score_timer: float = 0
+let score: int = 0
+let high_score: int = load_int("save/easy_dodge_highscore.txt", 0)
+
+fn reset_game() -> void {
+    player.x = 376
+    player.y = 520
+    hazards.clear()
+    spawn_timer = 0
+    score_timer = 0
+    score = 0
+}
+
+fn spawn_hazard() -> void {
+    hazards.push(Hazard {
+        x = rand_float(24, 744)
+        y = -40
+        size = rand_float(24, 48)
+        speed = rand_float(150, 320)
+        active = true
+    })
+}
+
+fn menu_update(dt: float) -> void {
+    if action_pressed("shoot") {
+        reset_game()
+        set_scene("play")
+    }
+}
+
+fn menu_draw() -> void {
+    clear("black")
+    text("E@SY Dodge", 260, 170, 44, "yellow")
+    text("Move with arrows or WASD", 240, 250, 24, "white")
+    text("Press shoot/space to start", 230, 290, 24, "green")
+    text("High score", 290, 350, 24, "white")
+    text(high_score, 430, 350, 24, "yellow")
+}
+
+fn play_update(dt: float) -> void {
+    if action_down("move_left") {
+        player.x = player.x - player.speed * dt
+    }
+
+    if action_down("move_right") {
+        player.x = player.x + player.speed * dt
+    }
+
+    if player.x < 0 {
+        player.x = 0
+    }
+
+    if player.x > 752 {
+        player.x = 752
+    }
+
+    spawn_timer = spawn_timer + dt
+    if spawn_timer > 0.75 {
+        spawn_hazard()
+        spawn_timer = 0
+    }
+
+    score_timer = score_timer + dt
+    if score_timer > 1 {
+        score = score + 1
+        score_timer = 0
+    }
+
+    for hazard in hazards {
+        if hazard.active {
+            hazard.y = hazard.y + hazard.speed * dt
+
+            if hazard.y > 640 {
+                hazard.active = false
+            }
+
+            if rects_overlap(player.x, player.y, 48, 48, hazard.x, hazard.y, hazard.size, hazard.size) {
+                hazard.active = false
+                if score > high_score {
+                    high_score = score
+                    save_int("save/easy_dodge_highscore.txt", high_score)
+                }
+                set_scene("game_over")
+            }
+        }
+    }
+}
+
+fn play_draw() -> void {
+    clear("black")
+    rect(player.x, player.y, 48, 48, "blue")
+
+    for hazard in hazards {
+        if hazard.active {
+            rect(hazard.x, hazard.y, hazard.size, hazard.size, "red")
+        }
+    }
+
+    text("Score", 20, 20, 24, "white")
+    text(score, 110, 20, 24, "yellow")
+    text("Dodge the falling blocks", 250, 20, 24, "white")
+}
+
+fn game_over_update(dt: float) -> void {
+    if action_pressed("shoot") {
+        reset_game()
+        set_scene("play")
+    }
+
+    if action_pressed("pause") {
+        set_scene("menu")
+    }
+}
+
+fn game_over_draw() -> void {
+    clear("black")
+    text("Game Over", 280, 180, 42, "red")
+    text("Score", 300, 260, 24, "white")
+    text(score, 390, 260, 24, "yellow")
+    text("High", 305, 300, 24, "white")
+    text(high_score, 390, 300, 24, "yellow")
+    text("Shoot/space: play again", 250, 370, 24, "green")
+    text("Escape: menu", 315, 410, 24, "white")
+}

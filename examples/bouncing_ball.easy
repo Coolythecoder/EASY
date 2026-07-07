@@ -1,0 +1,30 @@
+game "Bouncing Ball" {
+    width = 800
+    height = 600
+    title = "Bouncing Ball - E@SY"
+    fps = 60
+}
+
+let x: float = 400
+let y: float = 300
+let vx: float = 250
+let vy: float = 180
+let radius: float = 20
+
+fn update(dt: float) -> void {
+    x = x + vx * dt
+    y = y + vy * dt
+
+    if x < radius or x > 800 - radius {
+        vx = 0 - vx
+    }
+
+    if y < radius or y > 600 - radius {
+        vy = 0 - vy
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    circle(x, y, radius, "yellow")
+}

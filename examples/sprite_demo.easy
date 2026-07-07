@@ -1,0 +1,26 @@
+game "Sprite Demo" {
+    width = 800
+    height = 600
+    title = "Sprite Demo - E@SY"
+    fps = 60
+}
+
+let player: texture = load_texture(asset("player.png"))
+let x: float = 100
+let y: float = 100
+
+fn update(dt: float) -> void {
+    if key_down("right") {
+        x = x + 200 * dt
+    }
+
+    if key_down("left") {
+        x = x - 200 * dt
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    draw_texture(player, x, y)
+    text("Sprite demo", 20, 20, 24, "white")
+}

@@ -1,0 +1,41 @@
+game "Camera Demo" {
+    width = 800
+    height = 600
+    title = "E@SY Camera Demo"
+    fps = 60
+}
+
+let player_x: float = 100
+let player_y: float = 100
+let speed: float = 300
+let camera: camera2d = create_camera2d(0, 0, 1)
+
+fn update(dt: float) -> void {
+    if key_down("right") {
+        player_x = player_x + speed * dt
+    }
+
+    if key_down("left") {
+        player_x = player_x - speed * dt
+    }
+
+    if key_down("down") {
+        player_y = player_y + speed * dt
+    }
+
+    if key_down("up") {
+        player_y = player_y - speed * dt
+    }
+
+    camera = create_camera2d(player_x - 400, player_y - 300, 1)
+}
+
+fn draw() -> void {
+    clear("black")
+    begin_camera(camera)
+    rect(0, 0, 1200, 40, "purple")
+    rect(0, 560, 1200, 40, "purple")
+    rect(player_x, player_y, 48, 48, "red")
+    end_camera()
+    text("Camera follows the square", 20, 20, 24, "white")
+}

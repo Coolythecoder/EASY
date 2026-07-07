@@ -1,0 +1,13 @@
+game "Font Demo" {
+    width = 800
+    height = 600
+    title = "Font Demo - E@SY"
+    fps = 60
+}
+
+let ui_font: font = load_font(asset("fonts/main.fnt"), 32)
+
+fn draw() -> void {
+    clear("black")
+    text_font(ui_font, "Custom font text", 20, 80, 32, "white")
+}

@@ -1,0 +1,34 @@
+game "Moving Square" {
+    width = 1280
+    height = 720
+    title = "Moving Square - E@SY"
+    fps = 60
+}
+
+let x: float = 100
+let y: float = 100
+let speed: float = 300
+
+fn update(dt: float) -> void {
+    if key_down("right") {
+        x = x + speed * dt
+    }
+
+    if key_down("left") {
+        x = x - speed * dt
+    }
+
+    if key_down("down") {
+        y = y + speed * dt
+    }
+
+    if key_down("up") {
+        y = y - speed * dt
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    rect(x, y, 64, 64, "red")
+    text("Move with arrow keys", 20, 20, 24, "white")
+}

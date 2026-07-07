@@ -1,0 +1,31 @@
+game "Animation Demo" {
+    width = 800
+    height = 600
+    title = "E@SY Animation Demo"
+    fps = 60
+}
+
+let sheet: spritesheet = load_spritesheet(asset("player_sheet.png"), 32, 32)
+let walk: animation = create_animation(sheet, 0, 4, 10, true)
+let x: float = 120
+let y: float = 380
+let speed: float = 220
+
+fn update(dt: float) -> void {
+    if action_down("move_right") {
+        x = x + speed * dt
+    }
+
+    if action_down("move_left") {
+        x = x - speed * dt
+    }
+
+    walk = update_animation(walk, dt)
+}
+
+fn draw() -> void {
+    clear("black")
+    draw_animation_scaled(walk, x, y, 3)
+    text("Animation demo: move with arrows or A/D", 20, 20, 24, "white")
+    text(animation_frame(walk), 20, 52, 24, "yellow")
+}

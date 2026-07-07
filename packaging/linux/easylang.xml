@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/vnd.easylang.source">
+    <comment>E@SY Source File</comment>
+    <glob pattern="*.easy"/>
+  </mime-type>
+  <mime-type type="application/vnd.easylang.bytecode+json">
+    <comment>E@SY Compiled Game</comment>
+    <glob pattern="*.easyc"/>
+  </mime-type>
+</mime-info>

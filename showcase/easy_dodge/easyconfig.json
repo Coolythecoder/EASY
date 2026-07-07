@@ -1,0 +1,16 @@
+{
+  "name": "EasyDodge",
+  "entry": "main.easy",
+  "output": "dist/EasyDodge.easyc",
+  "assets": "assets",
+  "build": "build",
+  "input_actions": {
+    "move_left": ["left", "a"],
+    "move_right": ["right", "d"],
+    "move_up": ["up", "w"],
+    "move_down": ["down", "s"],
+    "jump": ["space"],
+    "shoot": ["space", "enter"],
+    "pause": ["escape"]
+  }
+}

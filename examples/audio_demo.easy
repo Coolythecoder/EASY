@@ -1,0 +1,26 @@
+game "Audio Demo" {
+    width = 800
+    height = 600
+    title = "Audio Demo - E@SY"
+    fps = 60
+}
+
+let jump: sound = load_sound(asset("jump.wav"))
+let bgm: music = load_music(asset("music/theme.wav"))
+
+fn init() -> void {
+    play_music(bgm)
+}
+
+fn update(dt: float) -> void {
+    update_music(bgm)
+
+    if key_pressed("space") {
+        play_sound(jump)
+    }
+}
+
+fn draw() -> void {
+    clear("black")
+    text("Press SPACE to play sound", 20, 20, 24, "white")
+}
